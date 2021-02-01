@@ -124,6 +124,8 @@ public:
 	// Utility driver code emission
 	void emitDriverCode( std::ostream &out );
 
+	bool hasFunction( const std::string& name );
+
 private:
     virtual FunctionCallPtr	newFunctionCallInternal( const SymbolInfoPtr info,
 													 const std::string &functionName );

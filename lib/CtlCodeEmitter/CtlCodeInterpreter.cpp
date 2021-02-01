@@ -269,6 +269,10 @@ CodeInterpreter::emitDriverCode( std::ostream &out )
 	out << myLanguageGenerator->getDriver();
 }
 
+bool CodeInterpreter::hasFunction( const std::string& name )
+{
+	return symtab().lookupSymbol (name);
+}
 
 ////////////////////////////////////////
 
