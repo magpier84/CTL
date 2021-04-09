@@ -881,6 +881,10 @@ CodeArrayType::generateCode( const SyntaxNodePtr &node,
                 lctxt.generator().emitToken( binOp->op );
                 break;
 
+            case TK_DIV:
+                lctxt.generator().emitToken( binOp->op );
+                break;
+
             default:
                 MESSAGE_LE( ctxt, ERR_OP_TYPE, node->lineNumber,
                             "Invalid operand types "
