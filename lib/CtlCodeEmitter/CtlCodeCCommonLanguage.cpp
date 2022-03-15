@@ -1833,6 +1833,12 @@ CCommonLanguage::module( CodeLContext &ctxt, const CodeModuleNode &m )
 void
 CCommonLanguage::function( CodeLContext &ctxt, const CodeFunctionNode &f )
 {
+    if (f.name == "flut")
+    {
+        int a = 0;
+        (void)a;
+    }
+
 	CodeFunctionTypePtr functionType = f.info->functionType();
 	const ParamVector &params = functionType->parameters();
 
@@ -1959,7 +1965,7 @@ CCommonLanguage::function( CodeLContext &ctxt, const CodeFunctionNode &f )
 		variable( ctxt, parm.name, parm.type,
 				  parm.access == RWA_READ, true,
 				  parm.access == RWA_WRITE || parm.access == RWA_READWRITE,
-				  false );
+				  false, parm.device );
 
 		if ( parm.access == RWA_WRITE || parm.access == RWA_READWRITE )
 			myCurOutputVars.insert( parm.name );
@@ -2377,6 +2383,11 @@ CCommonLanguage::unaryOp( CodeLContext &ctxt, const CodeUnaryOpNode &v )
 void
 CCommonLanguage::index( CodeLContext &ctxt, const CodeArrayIndexNode &v )
 {
+    if (v.array.cast<NameNode>() && v.array.cast<NameNode>()->name == "data")
+    {
+        int a = 0;
+        (void)a;
+    }
 	IntTypePtr intType = ctxt.newIntType();
 
 	ExprNodePtr root;
@@ -2482,10 +2493,13 @@ CCommonLanguage::member( CodeLContext &ctxt, const CodeMemberNode &v )
 void
 CCommonLanguage::size( CodeLContext &ctxt, const CodeSizeNode &v )
 {
-	std::cout << "size function for array - need to check if the array is a function parameter and retrieve <name>_size, or just extract the size value and inject it" << std::endl;
-	MESSAGE_LE( ctxt, ERR_SIZE_SYNTAX, v.lineNumber,
-				"Code Generator does not yet implement the size operator" );
-	throw std::logic_error( "Function not yet implemented" );
+    const auto& nameNode = v.obj.cast<NameNode>();
+    curStream() << nameNode->name << "_size";
+
+	// std::cout << "size function for array - need to check if the array is a function parameter and retrieve <name>_size, or just extract the size value and inject it" << std::endl;
+	// MESSAGE_LE( ctxt, ERR_SIZE_SYNTAX, v.lineNumber,
+	// 			"Code Generator does not yet implement the size operator" );
+	// throw std::logic_error( "Function not yet implemented" );
 }
 
 
@@ -3161,9 +3175,10 @@ CCommonLanguage::InitType
 CCommonLanguage::variable( CodeLContext &ctxt,
 						   const std::string &name, const DataTypePtr &t,
 						   bool isConst, bool isInput, bool isWritable,
-						   bool isGlobal )
+						   bool isGlobal,
+                           bool isDevice)
 {
-    if (name.find("white") != std::string::npos) {
+    if (name.find("data") != std::string::npos) {
         int a = 0;
         (void)a;
     }
@@ -3284,6 +3299,9 @@ CCommonLanguage::variable( CodeLContext &ctxt,
 //				    }
                     break;
                 }
+                if ( sz == 0 && isDevice ) {
+                    continue;
+                }
 
 				if ( needOpen )
 				{
@@ -3314,10 +3332,16 @@ CCommonLanguage::variable( CodeLContext &ctxt,
 				 ( arrInfo.type != "int" && arrInfo.type != "ctl_number_t" ) )
 				retval = CTOR;
 
+            if ( isDevice )
+                curStream() << "global" << ' ';
+
 			if ( isConst )
 				curStream() << getConstLiteral(isGlobal) << ' ';
 
 			curStream() << arrInfo.type;
+            if (isDevice)
+                curStream() << "*";
+
 			isWritable = ( isInput || isWritable ) && postDecl.empty();
 			break;
 		}
@@ -3865,12 +3889,13 @@ CCommonLanguage::collapseArray( const ArrayTypePtr &arrPtr )
 			asize[0] = -asize[0];
 			asize[1] = -asize[1];
 		}
-		else if ( asize.size() > 1 )
-        {
-		    // Should initialize without structure braces {}
-            newInfo.isCore = true;
-        }
-		else if ( asize.size() == 1 )
+		// else if ( asize.size() > 1 )
+        // {
+		//     // Should initialize without structure braces {}
+        //     newInfo.isCore = true;
+        // }
+		// else if ( asize.size() == 1 )
+        else
 		{
 			std::string &maker = newInfo.maker;
 			// huh, if we do large tables with c++ objects, i.e. 3D luts,

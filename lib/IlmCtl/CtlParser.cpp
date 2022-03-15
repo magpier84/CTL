@@ -497,6 +497,13 @@ Parser::parseParameter (ParamVector &parameters,
 	// Parse the parameter's type and name
 	//
 
+    bool device = false;
+    if (token() == TK_DEVICE)
+    {
+        next();
+        device = true;
+    }
+
 	ReadWriteAccess access = RWA_READ;
 
 	switch (token())
@@ -686,7 +693,7 @@ Parser::parseParameter (ParamVector &parameters,
 	//
 
 	parameters.push_back
-	    (Param (name, paramType, defaultValue, access, varying));
+	    (Param (name, paramType, defaultValue, access, varying, device));
 
 	AddrPtr paramAddr = _lcontext.parameterAddr (paramType);
 

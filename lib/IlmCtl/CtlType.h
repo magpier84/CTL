@@ -615,7 +615,8 @@ struct Param
 	    const DataTypePtr &type, 
 	    const ExprNodePtr &defaultValue, 
 	    ReadWriteAccess access,
-	    bool varying);
+	    bool varying,
+        bool device = false);
 
     ~Param();
 
@@ -627,6 +628,7 @@ struct Param
     ExprNodePtr		defaultValue;
     ReadWriteAccess	access;
     bool		varying;
+    bool        device;
 };
 
 typedef std::vector <Param> ParamVector;

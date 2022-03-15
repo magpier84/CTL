@@ -286,7 +286,7 @@ protected:
 	virtual InitType variable( CodeLContext &ctxt,
 							   const std::string &name, const DataTypePtr &t,
 							   bool isConst, bool isInput, bool isWritable,
-							   bool isGlobal );
+							   bool isGlobal, bool isDevice = false);
 	virtual std::string doInit( InitType initT, CodeLContext &ctxt,
 								const DataTypePtr &t,
 								const ExprNodePtr &initV,

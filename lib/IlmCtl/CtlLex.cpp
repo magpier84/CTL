@@ -705,6 +705,8 @@ Lex::getNameOrKeyword ()
 	_token = TK_VOID;
     else if (_tokenStringValue == "while")
 	_token = TK_WHILE;
+    else if (_tokenStringValue == "device")
+    _token = TK_DEVICE;
     else
     {
 	_token = TK_NAME;

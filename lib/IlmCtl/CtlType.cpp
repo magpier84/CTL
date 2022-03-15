@@ -1352,7 +1352,13 @@ ArrayType::canPromoteFrom (const TypePtr &t) const
 bool
 ArrayType::canCastFrom (const TypePtr &t) const
 {
-    return isSameTypeAs (t);
+    ArrayTypePtr arrayT = t.cast<ArrayType>();
+
+    return arrayT
+           && (size() <= arrayT->size() || size() == 0 || arrayT->size() == 0)
+           &&  elementType()->isSameTypeAs (arrayT->elementType());
+
+    // return isSameTypeAs (t);
 }
 
 bool
@@ -1556,13 +1562,15 @@ Param::Param
      const DataTypePtr &type,
      const ExprNodePtr &defaultValue,
      ReadWriteAccess access,
-     bool varying)
+     bool varying,
+     bool device)
 :
     name (name),
     type (type),
     defaultValue (defaultValue),
     access (access),
-    varying (varying)
+    varying (varying),
+    device (device)
 {
     // empty
 }

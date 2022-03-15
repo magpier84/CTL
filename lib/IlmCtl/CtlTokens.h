@@ -131,6 +131,7 @@ enum Token
     TK_VARYING,		// "varying"
     TK_VOID,		// "void"
     TK_WHILE,		// "while"
+    TK_DEVICE       // "device"
 };
 
 
