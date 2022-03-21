@@ -374,7 +374,7 @@ void OPENCLGenerator::getStandardHalfBodies(FuncDeclList &d, const std::string &
 void OPENCLGenerator::getStandardPrintBodies(FuncDeclList &d, const std::string &funcPref, const std::string &precSuffix )
 {
     d.push_back( FunctionDefinition( "assert", funcPref + "void assert( bool v ) {}" ) );
-    d.push_back( FunctionDefinition( "print_float", funcPref + "void print_float( ctl_number_t v ) { printf(\"%d\", v); }" ) );
+//    d.push_back( FunctionDefinition( "print_float", funcPref + "void print_float( ctl_number_t v ) { printf(\"%d\", v); }" ) );
 }
 
 void OPENCLGenerator::getStandardColorBodies(FuncDeclList &d, const std::string &funcPref, const std::string &precSuffix )

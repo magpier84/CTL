@@ -21,10 +21,10 @@ add_library( IlmCtl STATIC
  CtlStdType.cpp
 )
 
-target_link_libraries( IlmCtl ${IlmBase_LDFLAGS_OTHER} )
-target_link_libraries( IlmCtl Iex IlmThread Half )
+target_link_libraries( IlmCtl IlmBase::Imath IlmBase::Iex IlmBase::IlmThread IlmBase::Half )
 
 set_target_properties( IlmCtl PROPERTIES
+  NO_SYSTEM_FROM_IMPORTED TRUE
   VERSION ${CTL_VERSION}
   SOVERSION ${CTL_VERSION}
 )

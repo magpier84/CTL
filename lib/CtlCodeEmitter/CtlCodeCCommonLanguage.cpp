@@ -817,8 +817,8 @@ CCommonLanguage::getStandardColorBodies( FuncDeclList &d, const std::string &fun
 	// These are a straight crib from IlmCtlSimd for the luv routines
 	// to try to retain/ compatibility, but if we have higher
 	// precision data types should we do more?
-	d.push_back( FunctionDefinition( "_cspace_f", funcPref + "ctl_number_t _cspace_f( ctl_number_t x ) { if ( x > ctl_number_t( 0.008856 ) ) return pow" + precSuffix + "( x, ctl_number_t(1.0/3.0) ); return ctl_number_t(7.787) * x + ctl_number_t(16.0/116.0); }" ) );
-	d.push_back( FunctionDefinition( "_cspace_fInverse", funcPref + "ctl_number_t _cspace_fInverse( ctl_number_t t ) { if ( t > ctl_number_t(0.206892) ) return t * t * t; return ctl_number_t(1.0/7.787) * ( t - ctl_number_t(16.0/116.0) ); }" ) );
+    d.push_back( FunctionDefinition( "_cspace_f", funcPref + "ctl_number_t _cspace_f( ctl_number_t x ) { if ( x > ctl_number_t( 0.008856 ) ) return pow" + precSuffix + "( x, 1.0/3.0 ); return ctl_number_t(7.787) * x + 16.0/116.0; }" ) );
+    d.push_back( FunctionDefinition( "_cspace_fInverse", funcPref + "ctl_number_t _cspace_fInverse( ctl_number_t t ) { if ( t > ctl_number_t(0.206892) ) return t * t * t; return 1.0/7.787 * ( t - 16.0/116.0 ); }" ) );
 	d.push_back( FunctionDefinition( "_cspace_uprime", funcPref + "ctl_number_t _cspace_uprime( " + argvectype3 +"XYZ ) { return ( XYZ.x * ctl_number_t(4) ) / ( XYZ.x + ctl_number_t(15) * XYZ.y + ctl_number_t(3) * XYZ.z ); }" ) );
 	d.back().moduleUsage[NULL].types.insert( "ctl_vec3f_t" );
 	d.push_back( FunctionDefinition( "_cspace_vprime", funcPref + "ctl_number_t _cspace_vprime( " + argvectype3 +"XYZ ) { return ( XYZ.y * ctl_number_t(9) ) / ( XYZ.x + ctl_number_t(15) * XYZ.y + ctl_number_t(3) * XYZ.z ); }" ) );
