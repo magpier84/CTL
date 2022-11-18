@@ -7,7 +7,7 @@ add_subdirectory( CtlCodeEmitter )
 #add_subdirectory( IlmImfCtl )
 #endif()
 
-#add_subdirectory( dpx )
+add_subdirectory( dpx )
 
 #add_custom_target( CTL DEPENDS IlmCtl IlmCtlMath IlmCtlSimd )
 add_custom_target( CTL DEPENDS IlmCtl IlmCtlMath )
