@@ -56,6 +56,10 @@
 #include "dpx_rw.hh"
 #include <string.h>
 
+#if defined(_WIN32) || defined(_WIN64)
+#define strncasecmp std::strncmp
+#endif /* Def WIN32 or Def WIN64 */
+
 namespace ctl {
 namespace dpxi {
 
